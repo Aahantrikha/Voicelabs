@@ -1,0 +1,35 @@
+# Feature Comparison Matrix: ElevenLabs vs. Target Platform
+
+**Research Date:** 2026-11-26  
+**Legend:**
+- **EL Public SDK / Docs**: `Verified` (in official repos/AsyncAPI/docs), `Hosted Only` (documented/UI observable, backend proprietary), `Unknown`
+- **Our Target Phase**: Phase 1–6 implementation plan inside `elevenlabs-platform`
+
+| Module | Capability | ElevenLabs Public Status | Implementation Status in Public Repos | Confidence | Target Platform Phase & Strategy |
+|---|---|---|---|---|---|
+| **Foundation** | Auth, Orgs, Workspaces, API Keys | Hosted + REST API | `service_accounts`, `tokens`, `user` in SDKs | Verified | **Phase 1**: Local workspace/session auth, scoped API key management (hashed), org/workspace switching |
+| **Foundation** | Data Residency (`global`, `us`, `eu`, `in`, `sg`) | Hosted (`api.in.residency.elevenlabs.io`) | `environment.py`, `location.ts` | Verified | **Phase 1 & 5**: Residency selector stored per workspace & passed to provider adapters |
+| **TTS** | Batch & Streaming Speech Synthesis | REST + WebSocket (`stream-input`) | `realtime_tts.py`, `examples/text-to-speech` | Verified | **Phase 2**: Real ElevenLabs REST/stream adapter + OpenAI TTS adapter + Demo Mode WAV synthesizer |
+| **TTS** | Voice Settings (`stability`, `similarity_boost`, `style`, `speed`, `use_speaker_boost`) | API + Studio UI | `VoiceSettings` in Python/JS SDKs | Verified | **Phase 2**: Full parameter UI + validation + persisted per-generation metadata |
+| **TTS** | Multi-Model Selection (`eleven_v3`, `multilingual_v2`, `flash_v2_5`, `turbo_v2_5`, `v4` web) | API + Studio UI | `models.list()`, `elevenlabs_mcp` | Verified | **Phase 2**: Model registry with latency/language metadata & capability flags |
+| **TTS** | Word/Char Alignment Timestamps | `with-timestamps` + WS `alignment` | `AudioEventAlignment` in `conversation.py` | Verified | **Phase 2 & 3**: Alignment timeline stored & rendered in interactive transcript/audio player |
+| **TTS** | Generation History & Audio Export | `/v1/history` + MP3/PCM/WAV/Opus/u-law | `history` resource in SDKs | Verified | **Phase 2**: SQLite `audio_generations` + local file storage + player/download/delete |
+| **STT** | File Transcription (`scribe_v2` / `v3`) | REST `/v1/speech-to-text` | `speech_to_text`, `elevenlabs_mcp` | Verified | **Phase 6**: Multipart audio upload + ElevenLabs Scribe / OpenAI Whisper / Demo transcriber |
+| **STT** | Realtime Streaming STT + Single-Use Token | WS `/v1/speech-to-text/realtime` | `scribe.asyncapi.yaml`, `packages/client/src/scribe` | Verified | **Phase 6**: Live mic capture -> partial/committed transcript stream with VAD commit |
+| **STT** | Speaker Diarization & Audio Events | `diarize`, `tag_audio_events` | `DiarizedTranscriptMessage`, `format_diarized_transcript` | Verified | **Phase 6**: Speaker-labeled transcript viewer & word timestamps |
+| **Voices** | Voice Library Search & Filtering | `/v1/voices`, `/v1/shared-voices` | `search_voices`, `search_voice_library` | Verified | **Phase 2 & 6**: Filter by accent, gender, age, language (incl. Indian languages), use case + previews |
+| **Voices** | Instant Voice Cloning (IVC) + Consent | `/v1/voices/add` (`ivc.create`) | `voice_clone` in `elevenlabs_mcp` | Verified | **Phase 6**: Sample upload/validation + mandatory explicit consent attestation & audit trail |
+| **Voices** | Voice Design (`text_to_voice`) | `create_previews` + `create` | `text_to_voice`, `create_voice_from_preview` | Verified | **Phase 6**: Prompt-based voice preview design UI (provider-backed or demo preview) |
+| **Voices** | Professional Voice Cloning (PVC) | Hosted fine-tuning + voice verification | `voices.pvc` in SDKs | Verified (API) / Hosted | **Future / Roadmap**: Documented; requires custom model fine-tuning compute |
+| **Agents** | Agent CRUD, Versioning, Branching, Prompt/LLM/TTS/ASR Config | Hosted + REST `/v1/convai/agents` | `Agent.ts`, `create_conversation_config` | Verified | **Phase 3**: Full Agent Studio (system prompt, LLM, voice, ASR, turn timeout, dynamic variables) |
+| **Agents** | Real-Time Voice Session (WebSocket) | `wss://.../v1/convai/conversation` | `agent.asyncapi.yaml`, `WebSocketConnection.ts` | Verified | **Phase 3**: Full-duplex WebSocket agent session + Web Audio capture/playback + text fallback |
+| **Agents** | Real-Time Voice Session (WebRTC / LiveKit) | `wss://livekit.rtc.elevenlabs.io` + `getWebrtcToken` | `WebRTCConnection.ts`, `conversation-token/route.ts` | Verified | **Phase 3**: LiveKit-compatible WebRTC session adapter + WebSocket transport fallback |
+| **Agents** | Barge-In / Interruption & Fade-Out | `interruption` event + `event_id` gating | `VoiceConversation.ts`, `output.ts`, `audioConcatProcessor.js` | Verified | **Phase 3**: Real client-side VAD/barge-in + server turn cancellation + gain ramp & buffer flush |
+| **Agents** | Client, Server (Webhook), MCP & System Tools | `client_tool_call`, webhook, `end_call`, `transfer_to_number` | `BaseConversation.ts`, `tools/Tool.ts` | Verified | **Phase 4**: Tool registry (Webhook HTTP, Client JS handlers, System `end_call`/`transfer_call`) |
+| **Agents** | Knowledge Base (Full Context & RAG) | `/v1/convai/knowledge-base` | `add_knowledge_base_to_agent` | Verified | **Phase 4**: File/URL/text ingestion, chunking + TF-IDF/embedding retrieval + prompt context injection |
+| **Agents** | Guardrails (Focus, Prompt Injection, Custom Blocking) | `platformSettings.guardrails` (`version: "1"`) | `examples/agents/nextjs/guardrails` | Verified | **Phase 4**: Input & output guardrail evaluator (focus, injection detection, custom policy rules, `end_call` trigger) |
+| **Agents** | Visual Workflow Graph & Subagents | Node graph (`start`, `converse`, `tool`, `transfer`, `end`) | `Workflow.ts`, `WorkflowGraph.ts` | Verified | **Phase 4/Future**: Structured workflow definition + evaluation simulator; visual editor in roadmap |
+| **Agents** | Conversation Logs, Transcripts & Simulation Eval | `/v1/convai/conversations`, `simulate_conversation` | `get_conversation`, `simulate_conversation` | Verified | **Phase 3 & 4**: Persisted conversations, transcripts, tool call traces, latency & criteria evaluation |
+| **Telephony** | Twilio, SIP Trunk, Exotel, Ozonetel, Plivo | SIP / WebSocket Voicebot + Outbound API | `exotel/`, `sip_trunk/`, `twilio/`, `phone_numbers/` | Verified | **Phase 5**: Phone number & SIP/India provider registry, Exotel/Plivo/Twilio webhook/WS bridge & call simulator |
+| **Enterprise** | Usage Metering, Zero Retention / Privacy, Call Limits | `usage`, `platform_settings.privacy` | `create_platform_settings` | Verified | **Phase 5**: Character/minute/token metering dashboard, Zero Retention toggle, concurrency/daily caps |
+| **Creative** | Voice Changer (STS), Voice Isolator, SFX, Dubbing, Music | Dedicated REST endpoints | `examples/`, `elevenlabs_mcp/server.py` | Verified | **Phase 6**: Working Voice Changer, Voice Isolator, SFX, and Dubbing endpoints + Demo fallbacks; Music & Dialogue planned |

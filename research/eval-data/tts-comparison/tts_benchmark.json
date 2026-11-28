@@ -1,0 +1,86 @@
+{
+  "pocket_load_ms": 3083,
+  "results": [
+    {
+      "model": "kokoro_af_heart",
+      "sample": "s1_greeting",
+      "first_chunk_ms": 4434,
+      "synth_ms": 4434,
+      "audio_sec": 4.82,
+      "rtf": 0.92,
+      "file": "kokoro_af_heart_s1_greeting.wav"
+    },
+    {
+      "model": "kokoro_af_heart",
+      "sample": "s2_order",
+      "first_chunk_ms": 6708,
+      "synth_ms": 6708,
+      "audio_sec": 7.4,
+      "rtf": 0.906,
+      "file": "kokoro_af_heart_s2_order.wav"
+    },
+    {
+      "model": "kokoro_af_heart",
+      "sample": "s3_nums",
+      "first_chunk_ms": 9605,
+      "synth_ms": 9605,
+      "audio_sec": 11.56,
+      "rtf": 0.831,
+      "file": "kokoro_af_heart_s3_nums.wav"
+    },
+    {
+      "model": "kokoro_bf_emma",
+      "sample": "s1_greeting",
+      "first_chunk_ms": 4206,
+      "synth_ms": 4206,
+      "audio_sec": 4.48,
+      "rtf": 0.939,
+      "file": "kokoro_bf_emma_s1_greeting.wav"
+    },
+    {
+      "model": "kokoro_bf_emma",
+      "sample": "s2_order",
+      "first_chunk_ms": 5709,
+      "synth_ms": 5709,
+      "audio_sec": 7.23,
+      "rtf": 0.79,
+      "file": "kokoro_bf_emma_s2_order.wav"
+    },
+    {
+      "model": "kokoro_bf_emma",
+      "sample": "s3_nums",
+      "first_chunk_ms": 8616,
+      "synth_ms": 8616,
+      "audio_sec": 10.9,
+      "rtf": 0.79,
+      "file": "kokoro_bf_emma_s3_nums.wav"
+    },
+    {
+      "model": "pocket_tts_indian_en",
+      "sample": "s1_greeting",
+      "first_chunk_ms": 461,
+      "synth_ms": 5403,
+      "audio_sec": 4.96,
+      "rtf": 1.089,
+      "file": "pocket_in_en_s1_greeting.wav"
+    },
+    {
+      "model": "pocket_tts_indian_en",
+      "sample": "s2_order",
+      "first_chunk_ms": 404,
+      "synth_ms": 6180,
+      "audio_sec": 6.56,
+      "rtf": 0.942,
+      "file": "pocket_in_en_s2_order.wav"
+    },
+    {
+      "model": "pocket_tts_indian_en",
+      "sample": "s3_nums",
+      "first_chunk_ms": 353,
+      "synth_ms": 5292,
+      "audio_sec": 5.92,
+      "rtf": 0.894,
+      "file": "pocket_in_en_s3_nums.wav"
+    }
+  ]
+}

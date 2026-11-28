@@ -1,0 +1,642 @@
+{
+  "stt": {
+    "base": {
+      "load_ms": 1887,
+      "overall_wer_pct": 45.06,
+      "overall_cer_pct": 40.44,
+      "overall_avg_inf_ms": 2407,
+      "by_category": {
+        "indian_english_human": {
+          "count": 6,
+          "avg_wer_pct": 20.17,
+          "avg_cer_pct": 13.85,
+          "avg_inf_ms": 1657,
+          "avg_rtf": 0.382
+        },
+        "hindi_human": {
+          "count": 6,
+          "avg_wer_pct": 104.93,
+          "avg_cer_pct": 105.05,
+          "avg_inf_ms": 4066,
+          "avg_rtf": 0.399
+        },
+        "us_english_accent_ref": {
+          "count": 3,
+          "avg_wer_pct": 7.07,
+          "avg_cer_pct": 5.53,
+          "avg_inf_ms": 1704,
+          "avg_rtf": 0.252
+        },
+        "background_noise_12db": {
+          "count": 1,
+          "avg_wer_pct": 16.67,
+          "avg_cer_pct": 5.66,
+          "avg_inf_ms": 1609,
+          "avg_rtf": 0.207
+        },
+        "fast_speed_1.25x": {
+          "count": 1,
+          "avg_wer_pct": 8.33,
+          "avg_cer_pct": 3.77,
+          "avg_inf_ms": 1529,
+          "avg_rtf": 0.245
+        },
+        "slow_speed_0.85x": {
+          "count": 1,
+          "avg_wer_pct": 33.33,
+          "avg_cer_pct": 13.21,
+          "avg_inf_ms": 1590,
+          "avg_rtf": 0.173
+        },
+        "mid_utterance_pause": {
+          "count": 1,
+          "avg_wer_pct": 25.0,
+          "avg_cer_pct": 11.32,
+          "avg_inf_ms": 1627,
+          "avg_rtf": 0.181
+        },
+        "long_multi_sentence": {
+          "count": 1,
+          "avg_wer_pct": 21.74,
+          "avg_cer_pct": 19.64,
+          "avg_inf_ms": 1728,
+          "avg_rtf": 0.117
+        },
+        "code_switching_en_hi": {
+          "count": 1,
+          "avg_wer_pct": 69.44,
+          "avg_cer_pct": 65.75,
+          "avg_inf_ms": 3014,
+          "avg_rtf": 0.175
+        }
+      },
+      "samples": [
+        {
+          "id": "en_in_0",
+          "category": "indian_english_human",
+          "duration_sec": 7.79,
+          "inf_ms": 1862,
+          "rtf": 0.239,
+          "wer_pct": 8.33,
+          "cer_pct": 5.66,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that Vulok has evil intentions asked Lion?"
+        },
+        {
+          "id": "en_in_1",
+          "category": "indian_english_human",
+          "duration_sec": 4.52,
+          "inf_ms": 1590,
+          "rtf": 0.352,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "Your face was the personification of duplicity.",
+          "hyp": "Your face was the personification of duplicity."
+        },
+        {
+          "id": "en_in_2",
+          "category": "indian_english_human",
+          "duration_sec": 1.9,
+          "inf_ms": 1545,
+          "rtf": 0.813,
+          "wer_pct": 75.0,
+          "cer_pct": 52.63,
+          "ref": "tongue of goddess kali.",
+          "hyp": "Tung of Coruscalli."
+        },
+        {
+          "id": "en_in_3",
+          "category": "indian_english_human",
+          "duration_sec": 5.38,
+          "inf_ms": 1597,
+          "rtf": 0.297,
+          "wer_pct": 33.33,
+          "cer_pct": 21.62,
+          "ref": "weigh down on minas breast in his bleak place.",
+          "hyp": "way down on Minas Brist in his Blick Place."
+        },
+        {
+          "id": "en_in_4",
+          "category": "indian_english_human",
+          "duration_sec": 10.53,
+          "inf_ms": 1753,
+          "rtf": 0.166,
+          "wer_pct": 4.35,
+          "cer_pct": 3.16,
+          "ref": "Recovering after some time, he said, It is truly said that a person who serves the king is like a bullock without horns.",
+          "hyp": "Recovering after some time he said, it is truly said that a person who serves the king is like a bullock without haunts."
+        },
+        {
+          "id": "en_in_5",
+          "category": "indian_english_human",
+          "duration_sec": 3.74,
+          "inf_ms": 1595,
+          "rtf": 0.426,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "The very idea of it, was preposterous",
+          "hyp": "The very idea of it was preposterous."
+        },
+        {
+          "id": "hi_in_0",
+          "category": "hindi_human",
+          "duration_sec": 9.12,
+          "inf_ms": 2362,
+          "rtf": 0.259,
+          "wer_pct": 112.5,
+          "cer_pct": 100.0,
+          "ref": "कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+          "hyp": "کچھ آلوں میں آسطر کینڈра کوتا ہے جس کا مطلب یہاں کی ان میں تھوڑے یا بھی نہ کسی جھت کے سے ٹھٹھنے کی پڑگتی ہوتی ہے"
+        },
+        {
+          "id": "hi_in_1",
+          "category": "hindi_human",
+          "duration_sec": 13.8,
+          "inf_ms": 7355,
+          "rtf": 0.533,
+          "wer_pct": 102.5,
+          "cer_pct": 119.5,
+          "ref": "ग्रीनलैंड को बहुत कम जगह बसाया गया था. नॉर्स सगास में वे कहते हैं कि एरिक रेड हत्या के लिए आइसलैंड से निर्वासित किया गया था, और आगे पश्चिम की यात्रा करते समय, ग्रीनलैंड मिला जिसे ग्रीनलैंड नाम दिया गया.",
+          "hyp": "green landu ko bhoodkom jagabh bha saaya gaya tha norse sagasame vekhehti hi ki airik red haptia ki liye ayis landu se nervaasit kiya gaya tha aur aaghe pashcham kiyaatra karti samay green landu mila je se green landu namdiya gaya"
+        },
+        {
+          "id": "hi_in_2",
+          "category": "hindi_human",
+          "duration_sec": 15.0,
+          "inf_ms": 2431,
+          "rtf": 0.162,
+          "wer_pct": 106.9,
+          "cer_pct": 100.0,
+          "ref": "ऐसी कोई वैश्विक परिभाषा नहीं है जिसके लिए निर्मित सामान एंटीक होते हैं. कुछ कर एजेंसियाँ 100 साल से पुराने सामान को एंटीक के तौर पर परिभाषित करती हैं.",
+          "hyp": "ھایسی کوئی وہ ایسپیک پریواشا نہیں ہے جس کے لئے نرمت سمان اینٹیک ہوتے ہیں کچھ کر اجنشیا شاو سال سے پرانی سمان کو اینٹیک کے طور پر پریواشت کرتی ہے"
+        },
+        {
+          "id": "hi_in_3",
+          "category": "hindi_human",
+          "duration_sec": 5.1,
+          "inf_ms": 3855,
+          "rtf": 0.756,
+          "wer_pct": 100.0,
+          "cer_pct": 101.72,
+          "ref": "टेलीविजन रिपोर्टों में प्लांट से निकलने वाला सफेद धुआँ दिखाया गया है।",
+          "hyp": "Television Report may plant se nikalne wala safe dhuma dikaya gaya hai"
+        },
+        {
+          "id": "hi_in_4",
+          "category": "hindi_human",
+          "duration_sec": 13.2,
+          "inf_ms": 5723,
+          "rtf": 0.434,
+          "wer_pct": 100.0,
+          "cer_pct": 109.09,
+          "ref": "इंटरनेट पर यह खोज 'शत्रुतापूर्ण पर्यावरण पाठ्यक्रम' के लिए अक्सर आपको एक स्थानीय कंपनी का पता प्रदान करेगी।",
+          "hyp": "Internet Paryyakhoj, Satruta Purn, Paryavaran Partikram, KDA Aksar Aapko, Ek Isthani Company Kapata, Pradhan Karegi"
+        },
+        {
+          "id": "hi_in_5",
+          "category": "hindi_human",
+          "duration_sec": 10.62,
+          "inf_ms": 2673,
+          "rtf": 0.252,
+          "wer_pct": 107.69,
+          "cer_pct": 100.0,
+          "ref": "अपनी सरकार के अलावा आप अन्य देशों की सरकारों की सलाह ले सकते हैं. हालाँकि, उनकी सलाह उनके नागरिकों को ध्यान में रखकर दी जाती हैं.",
+          "hyp": "اپنی سرکار کے علاوہ انی دیشو کی سرکاروں کی سلا لے سکتے ہیں حالا کی ان کی سلا ان کے ناظرکوں کو دھان میں رکھل دی جاتی ہے"
+        },
+        {
+          "id": "en_us_0",
+          "category": "us_english_accent_ref",
+          "duration_sec": 5.86,
+          "inf_ms": 1674,
+          "rtf": 0.286,
+          "wer_pct": 5.88,
+          "cer_pct": 5.48,
+          "ref": "MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+          "hyp": "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel."
+        },
+        {
+          "id": "en_us_1",
+          "category": "us_english_accent_ref",
+          "duration_sec": 4.82,
+          "inf_ms": 1532,
+          "rtf": 0.318,
+          "wer_pct": 9.09,
+          "cer_pct": 7.55,
+          "ref": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER",
+          "hyp": "Nor is Mr. Quilter's manner less interesting than his matter."
+        },
+        {
+          "id": "en_us_2",
+          "category": "us_english_accent_ref",
+          "duration_sec": 12.48,
+          "inf_ms": 1907,
+          "rtf": 0.153,
+          "wer_pct": 6.25,
+          "cer_pct": 3.55,
+          "ref": "HE TELLS US THAT AT THIS FESTIVE SEASON OF THE YEAR WITH CHRISTMAS AND ROAST BEEF LOOMING BEFORE US SIMILES DRAWN FROM EATING AND ITS RESULTS OCCUR MOST READILY TO THE MIND",
+          "hyp": "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, similarly is drawn from eating and its results occur most readily to the mind."
+        },
+        {
+          "id": "en_in_noisy_12db",
+          "category": "background_noise_12db",
+          "duration_sec": 7.79,
+          "inf_ms": 1609,
+          "rtf": 0.207,
+          "wer_pct": 16.67,
+          "cer_pct": 5.66,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that Bullock has evil intentions as the lion?"
+        },
+        {
+          "id": "en_in_fast_125x",
+          "category": "fast_speed_1.25x",
+          "duration_sec": 6.23,
+          "inf_ms": 1529,
+          "rtf": 0.245,
+          "wer_pct": 8.33,
+          "cer_pct": 3.77,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that BULOC has evil intentions asked Lion?"
+        },
+        {
+          "id": "en_in_slow_085x",
+          "category": "slow_speed_0.85x",
+          "duration_sec": 9.17,
+          "inf_ms": 1590,
+          "rtf": 0.173,
+          "wer_pct": 33.33,
+          "cer_pct": 13.21,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that Boloch has evil intentions asked to lie in?"
+        },
+        {
+          "id": "en_in_paused",
+          "category": "mid_utterance_pause",
+          "duration_sec": 8.99,
+          "inf_ms": 1627,
+          "rtf": 0.181,
+          "wer_pct": 25.0,
+          "cer_pct": 11.32,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that Vulok has? He will intentions asked Lion."
+        },
+        {
+          "id": "en_in_long",
+          "category": "long_multi_sentence",
+          "duration_sec": 14.71,
+          "inf_ms": 1728,
+          "rtf": 0.117,
+          "wer_pct": 21.74,
+          "cer_pct": 19.64,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion. Your face was the personification of duplicity. tongue of goddess kali.",
+          "hyp": "But how do I believe that Boloch has evil intentions asked Lion? Your face was the personification of duplicity."
+        },
+        {
+          "id": "hinglish_cs",
+          "category": "code_switching_en_hi",
+          "duration_sec": 17.21,
+          "inf_ms": 3014,
+          "rtf": 0.175,
+          "wer_pct": 69.44,
+          "cer_pct": 65.75,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion. कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+          "hyp": "But how do I believe that Vulok has evil intentions asked Lion?"
+        }
+      ]
+    },
+    "small": {
+      "load_ms": 3259,
+      "overall_wer_pct": 26.3,
+      "overall_cer_pct": 12.07,
+      "overall_avg_inf_ms": 9483,
+      "by_category": {
+        "indian_english_human": {
+          "count": 6,
+          "avg_wer_pct": 7.41,
+          "avg_cer_pct": 2.25,
+          "avg_inf_ms": 4629,
+          "avg_rtf": 1.062
+        },
+        "hindi_human": {
+          "count": 6,
+          "avg_wer_pct": 60.8,
+          "avg_cer_pct": 21.13,
+          "avg_inf_ms": 7739,
+          "avg_rtf": 0.752
+        },
+        "us_english_accent_ref": {
+          "count": 3,
+          "avg_wer_pct": 6.03,
+          "avg_cer_pct": 5.29,
+          "avg_inf_ms": 4511,
+          "avg_rtf": 0.676
+        },
+        "background_noise_12db": {
+          "count": 1,
+          "avg_wer_pct": 8.33,
+          "avg_cer_pct": 5.66,
+          "avg_inf_ms": 4287,
+          "avg_rtf": 0.55
+        },
+        "fast_speed_1.25x": {
+          "count": 1,
+          "avg_wer_pct": 0.0,
+          "avg_cer_pct": 0.0,
+          "avg_inf_ms": 4505,
+          "avg_rtf": 0.723
+        },
+        "slow_speed_0.85x": {
+          "count": 1,
+          "avg_wer_pct": 8.33,
+          "avg_cer_pct": 1.89,
+          "avg_inf_ms": 4562,
+          "avg_rtf": 0.497
+        },
+        "mid_utterance_pause": {
+          "count": 1,
+          "avg_wer_pct": 0.0,
+          "avg_cer_pct": 0.0,
+          "avg_inf_ms": 4340,
+          "avg_rtf": 0.483
+        },
+        "long_multi_sentence": {
+          "count": 1,
+          "avg_wer_pct": 0.0,
+          "avg_cer_pct": 0.0,
+          "avg_inf_ms": 4740,
+          "avg_rtf": 0.322
+        },
+        "code_switching_en_hi": {
+          "count": 1,
+          "avg_wer_pct": 108.33,
+          "avg_cer_pct": 89.73,
+          "avg_inf_ms": 88975,
+          "avg_rtf": 5.17
+        }
+      },
+      "samples": [
+        {
+          "id": "en_in_0",
+          "category": "indian_english_human",
+          "duration_sec": 7.79,
+          "inf_ms": 4706,
+          "rtf": 0.604,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that Bullock has evil intentions asked Lion?"
+        },
+        {
+          "id": "en_in_1",
+          "category": "indian_english_human",
+          "duration_sec": 4.52,
+          "inf_ms": 4265,
+          "rtf": 0.944,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "Your face was the personification of duplicity.",
+          "hyp": "Your face was the personification of duplicity."
+        },
+        {
+          "id": "en_in_2",
+          "category": "indian_english_human",
+          "duration_sec": 1.9,
+          "inf_ms": 4206,
+          "rtf": 2.214,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "tongue of goddess kali.",
+          "hyp": "tongue of Goddess Kali."
+        },
+        {
+          "id": "en_in_3",
+          "category": "indian_english_human",
+          "duration_sec": 5.38,
+          "inf_ms": 4491,
+          "rtf": 0.835,
+          "wer_pct": 44.44,
+          "cer_pct": 13.51,
+          "ref": "weigh down on minas breast in his bleak place.",
+          "hyp": "weighed down on Mina's breast in his flick place."
+        },
+        {
+          "id": "en_in_4",
+          "category": "indian_english_human",
+          "duration_sec": 10.53,
+          "inf_ms": 5384,
+          "rtf": 0.511,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "Recovering after some time, he said, It is truly said that a person who serves the king is like a bullock without horns.",
+          "hyp": "recovering after some time, he said. It is truly said that a person who serves the king is like a bullock without horns."
+        },
+        {
+          "id": "en_in_5",
+          "category": "indian_english_human",
+          "duration_sec": 3.74,
+          "inf_ms": 4724,
+          "rtf": 1.263,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "The very idea of it, was preposterous",
+          "hyp": "The very idea of it was preposterous."
+        },
+        {
+          "id": "hi_in_0",
+          "category": "hindi_human",
+          "duration_sec": 9.12,
+          "inf_ms": 7625,
+          "rtf": 0.836,
+          "wer_pct": 58.33,
+          "cer_pct": 25.81,
+          "ref": "कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+          "hyp": "कुछ अडवो में आज़स्टर केंड़ा कोता है, जिस का मतलब यहां की उन में फोडे, या बिना किसी जटके से तुटनें की प्रवत्ती होती है."
+        },
+        {
+          "id": "hi_in_1",
+          "category": "hindi_human",
+          "duration_sec": 13.8,
+          "inf_ms": 11457,
+          "rtf": 0.83,
+          "wer_pct": 57.5,
+          "cer_pct": 20.13,
+          "ref": "ग्रीनलैंड को बहुत कम जगह बसाया गया था. नॉर्स सगास में वे कहते हैं कि एरिक रेड हत्या के लिए आइसलैंड से निर्वासित किया गया था, और आगे पश्चिम की यात्रा करते समय, ग्रीनलैंड मिला जिसे ग्रीनलैंड नाम दिया गया.",
+          "hyp": "ग्रीन लेंड को बहुत कम जगव बसाया गया ता, नोर्श शगास में वे कहते हैं कि एरेक रेड रेद हत्या कि लिए आइस लेंच से निरवासित की आगया ता, और आगे पश्चम की आप्चम की आप्टर करते समय, ग्रीन लेंड मिला जिसे ग्रीन लेंड नाम दिया गया."
+        },
+        {
+          "id": "hi_in_2",
+          "category": "hindi_human",
+          "duration_sec": 15.0,
+          "inf_ms": 7904,
+          "rtf": 0.527,
+          "wer_pct": 55.17,
+          "cer_pct": 23.33,
+          "ref": "ऐसी कोई वैश्विक परिभाषा नहीं है जिसके लिए निर्मित सामान एंटीक होते हैं. कुछ कर एजेंसियाँ 100 साल से पुराने सामान को एंटीक के तौर पर परिभाषित करती हैं.",
+          "hyp": "आईसी कोई वैस्पिक परिवाशा नहीं है, जिसके लिए निरमित समान अंटिक होते है, पुचकर अजन्शिया सव साल से पुराने समान को अंटिक के तोर पर परिवाशित करती है."
+        },
+        {
+          "id": "hi_in_3",
+          "category": "hindi_human",
+          "duration_sec": 5.1,
+          "inf_ms": 5978,
+          "rtf": 1.172,
+          "wer_pct": 58.33,
+          "cer_pct": 17.24,
+          "ref": "टेलीविजन रिपोर्टों में प्लांट से निकलने वाला सफेद धुआँ दिखाया गया है।",
+          "hyp": "तेलीविशन रिपोटो में प्लाँट से निकलनेवाला सबे दुवा दिखाया गया है।"
+        },
+        {
+          "id": "hi_in_4",
+          "category": "hindi_human",
+          "duration_sec": 13.2,
+          "inf_ms": 6726,
+          "rtf": 0.51,
+          "wer_pct": 77.78,
+          "cer_pct": 20.45,
+          "ref": "इंटरनेट पर यह खोज 'शत्रुतापूर्ण पर्यावरण पाठ्यक्रम' के लिए अक्सर आपको एक स्थानीय कंपनी का पता प्रदान करेगी।",
+          "hyp": "अंटरनेट पर ये खोज सत्रुता पुर्न पर्यावरन पाटक्रम के लिया अकसर आप को एक इस्ठान ने कमपनी का पता प्रदान करेगी."
+        },
+        {
+          "id": "hi_in_5",
+          "category": "hindi_human",
+          "duration_sec": 10.62,
+          "inf_ms": 6746,
+          "rtf": 0.635,
+          "wer_pct": 57.69,
+          "cer_pct": 19.8,
+          "ref": "अपनी सरकार के अलावा आप अन्य देशों की सरकारों की सलाह ले सकते हैं. हालाँकि, उनकी सलाह उनके नागरिकों को ध्यान में रखकर दी जाती हैं.",
+          "hyp": "अपनी सर्कार के लावाब अन्यदेशो की सर्कारो की सला लेए सकते है, हलाकी उनकी सला उनके नागरिको को द्यान में रक्कल दी जाती है."
+        },
+        {
+          "id": "en_us_0",
+          "category": "us_english_accent_ref",
+          "duration_sec": 5.86,
+          "inf_ms": 4388,
+          "rtf": 0.749,
+          "wer_pct": 5.88,
+          "cer_pct": 5.48,
+          "ref": "MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+          "hyp": "Mr. Quilter is the Apostle of the Middle Classes, and we are glad to welcome his Gospel."
+        },
+        {
+          "id": "en_us_1",
+          "category": "us_english_accent_ref",
+          "duration_sec": 4.82,
+          "inf_ms": 4290,
+          "rtf": 0.89,
+          "wer_pct": 9.09,
+          "cer_pct": 7.55,
+          "ref": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER",
+          "hyp": "Nor is Mr. Quilter's manner less interesting than his matter."
+        },
+        {
+          "id": "en_us_2",
+          "category": "us_english_accent_ref",
+          "duration_sec": 12.48,
+          "inf_ms": 4855,
+          "rtf": 0.389,
+          "wer_pct": 3.12,
+          "cer_pct": 2.84,
+          "ref": "HE TELLS US THAT AT THIS FESTIVE SEASON OF THE YEAR WITH CHRISTMAS AND ROAST BEEF LOOMING BEFORE US SIMILES DRAWN FROM EATING AND ITS RESULTS OCCUR MOST READILY TO THE MIND",
+          "hyp": "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, symbolies drawn from eating and its results occur most readily to the mind."
+        },
+        {
+          "id": "en_in_noisy_12db",
+          "category": "background_noise_12db",
+          "duration_sec": 7.79,
+          "inf_ms": 4287,
+          "rtf": 0.55,
+          "wer_pct": 8.33,
+          "cer_pct": 5.66,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that Bullock has evil intentions asked the lion?"
+        },
+        {
+          "id": "en_in_fast_125x",
+          "category": "fast_speed_1.25x",
+          "duration_sec": 6.23,
+          "inf_ms": 4505,
+          "rtf": 0.723,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that Bullock has evil intentions asked Lion?"
+        },
+        {
+          "id": "en_in_slow_085x",
+          "category": "slow_speed_0.85x",
+          "duration_sec": 9.17,
+          "inf_ms": 4562,
+          "rtf": 0.497,
+          "wer_pct": 8.33,
+          "cer_pct": 1.89,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that Bullock has evil intentions asked Lyon?"
+        },
+        {
+          "id": "en_in_paused",
+          "category": "mid_utterance_pause",
+          "duration_sec": 8.99,
+          "inf_ms": 4340,
+          "rtf": 0.483,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion.",
+          "hyp": "But how do I believe that Bullock has evil intentions asked Lion?"
+        },
+        {
+          "id": "en_in_long",
+          "category": "long_multi_sentence",
+          "duration_sec": 14.71,
+          "inf_ms": 4740,
+          "rtf": 0.322,
+          "wer_pct": 0.0,
+          "cer_pct": 0.0,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion. Your face was the personification of duplicity. tongue of goddess kali.",
+          "hyp": "But how do I believe that Bullock has evil intentions asked lion? Your face was the personification of duplicity. Tongue of Goddess Kali."
+        },
+        {
+          "id": "hinglish_cs",
+          "category": "code_switching_en_hi",
+          "duration_sec": 17.21,
+          "inf_ms": 88975,
+          "rtf": 5.17,
+          "wer_pct": 108.33,
+          "cer_pct": 89.73,
+          "ref": "But how do I believe that Bullock has evil intentions, asked Lion. कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+          "hyp": "बौल्र्क सेटा इवॊल आप्ट्याष्ट सेद लायानां। आ� go mein aaj ta kendra ko tha hai, जिस का मत्लब यहां की उन बे खो डे, या बीना किसी जध्के से टूपने की ब्रवध्ती हुती है brand, भी बौल्र्क के अधा अतब चाएन बारआशाग।"
+        }
+      ]
+    }
+  },
+  "tts": {
+    "kokoro_fp32": [
+      {
+        "id": "en_short",
+        "synth_ms": 4421,
+        "audio_sec": 4.89,
+        "rtf": 0.905
+      },
+      {
+        "id": "hi_short",
+        "synth_ms": 2696,
+        "audio_sec": 1.96,
+        "rtf": 1.374
+      }
+    ],
+    "kokoro_int8": [
+      {
+        "id": "en_short",
+        "synth_ms": 14602,
+        "audio_sec": 4.82,
+        "rtf": 3.029
+      },
+      {
+        "id": "hi_short",
+        "synth_ms": 6930,
+        "audio_sec": 1.62,
+        "rtf": 4.274
+      }
+    ]
+  }
+}

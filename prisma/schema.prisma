@@ -1,0 +1,349 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String            @id @default(cuid())
+  email        String            @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  memberships  WorkspaceMember[]
+  sessions     Session[]
+}
+
+model Workspace {
+  id                 String              @id @default(cuid())
+  name               String
+  slug               String              @unique
+  residency          String              @default("in-residency")
+  planTier           String              @default("creator")
+  zeroRetentionMode  Boolean             @default(false)
+  monthlyCharLimit   Int                 @default(500000)
+  monthlyMinuteLimit Int                 @default(1000)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  members            WorkspaceMember[]
+  sessions           Session[]
+  apiKeys            ApiKey[]
+  voices             Voice[]
+  audioGenerations   AudioGeneration[]
+  transcriptions     Transcription[]
+  agents             Agent[]
+  tools              ToolDefinition[]
+  knowledgeDocs      KnowledgeDocument[]
+  conversations      Conversation[]
+  phoneNumbers       PhoneNumber[]
+  callLogs           CallLog[]
+  usageRecords       UsageRecord[]
+}
+
+model WorkspaceMember {
+  id          String    @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        String    @default("owner")
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+}
+
+model Session {
+  id          String    @id @default(cuid())
+  userId      String
+  workspaceId String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model ApiKey {
+  id          String    @id @default(cuid())
+  workspaceId String
+  name        String
+  keyPrefix   String
+  keyHash     String    @unique
+  scopesJson  String    @default("[\"all\"]")
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Voice {
+  id                String            @id @default(cuid())
+  workspaceId       String?
+  externalVoiceId   String?
+  name              String
+  description       String?
+  category          String            @default("library")
+  provider          String            @default("demo")
+  gender            String?
+  age               String?
+  accent            String?
+  language          String            @default("en")
+  useCase           String?
+  previewAudioUrl   String?
+  sampleFilePath    String?
+  consentVerified   Boolean           @default(false)
+  consentStatement  String?
+  consentRecordedAt DateTime?
+  settingsJson      String            @default("{\"stability\":0.5,\"similarity_boost\":0.75,\"style\":0,\"speed\":1,\"use_speaker_boost\":true}")
+  createdAt         DateTime          @default(now())
+  workspace         Workspace?        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  generations       AudioGeneration[]
+  agents            Agent[]
+}
+
+model AudioGeneration {
+  id              String    @id @default(cuid())
+  workspaceId     String
+  voiceId         String?
+  kind            String    @default("tts")
+  modelId         String
+  provider        String
+  isDemo          Boolean   @default(false)
+  inputText       String?
+  sourceAudioPath String?
+  outputAudioPath String?
+  outputFormat    String    @default("wav")
+  durationMs      Int       @default(0)
+  characterCount  Int       @default(0)
+  settingsJson    String    @default("{}")
+  alignmentJson   String?
+  metadataJson    String?
+  status          String    @default("completed")
+  errorMessage    String?
+  createdAt       DateTime  @default(now())
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  voice           Voice?    @relation(fields: [voiceId], references: [id], onDelete: SetNull)
+}
+
+model Transcription {
+  id             String    @id @default(cuid())
+  workspaceId    String
+  modelId        String
+  provider       String
+  isDemo         Boolean   @default(false)
+  languageCode   String?
+  diarize        Boolean   @default(false)
+  sourceFileName String
+  durationMs     Int       @default(0)
+  fullText       String
+  wordsJson      String    @default("[]")
+  entitiesJson   String    @default("[]")
+  createdAt      DateTime  @default(now())
+  workspace      Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Agent {
+  id                   String               @id @default(cuid())
+  workspaceId          String
+  name                 String
+  description          String?
+  language             String               @default("en")
+  firstMessage         String               @default("Hello! How can I help you today?")
+  systemPrompt         String
+  llmProvider          String               @default("voxforge-llm")
+  llmModel             String               @default("qwen3-1.7b-q4_k_m")
+  temperature          Float                @default(0.5)
+  maxTokens            Int                  @default(512)
+  ttsProvider          String               @default("voxforge-tts")
+  ttsModelId           String               @default("kokoro-82m-onnx-fp32")
+  voiceId              String?
+  asrProvider          String               @default("voxforge-stt")
+  asrQuality           String               @default("high")
+  turnTimeoutSecs      Int                  @default(7)
+  maxDurationSecs      Int                  @default(600)
+  interruptionEnabled  Boolean              @default(true)
+  dynamicVariablesJson String               @default("{}")
+  guardrailsJson       String               @default("{\"version\":\"1\",\"focus\":{\"isEnabled\":true},\"promptInjection\":{\"isEnabled\":true},\"custom\":[]}")
+  workflowJson         String               @default("{}")
+  privacyJson          String               @default("{\"recordVoice\":true,\"retentionDays\":30,\"zeroRetention\":false}")
+  externalAgentId      String?
+  version              Int                  @default(1)
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  workspace            Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  voice                Voice?               @relation(fields: [voiceId], references: [id], onDelete: SetNull)
+  toolLinks            AgentToolLink[]
+  knowledgeLinks       AgentKnowledgeLink[]
+  conversations        Conversation[]
+  evalRuns             AgentEvaluationRun[]
+  phoneNumbers         PhoneNumber[]
+  callLogs             CallLog[]
+}
+
+model ToolDefinition {
+  id                   String          @id @default(cuid())
+  workspaceId          String
+  name                 String
+  description          String
+  type                 String          @default("webhook")
+  method               String          @default("POST")
+  url                  String?
+  headersJson          String          @default("{}")
+  parametersSchemaJson String          @default("{\"type\":\"object\",\"properties\":{}}")
+  systemAction         String?
+  timeoutMs            Int             @default(8000)
+  createdAt            DateTime        @default(now())
+  workspace            Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  agentLinks           AgentToolLink[]
+}
+
+model AgentToolLink {
+  id      String         @id @default(cuid())
+  agentId String
+  toolId  String
+  enabled Boolean        @default(true)
+  agent   Agent          @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  tool    ToolDefinition @relation(fields: [toolId], references: [id], onDelete: Cascade)
+
+  @@unique([agentId, toolId])
+}
+
+model KnowledgeDocument {
+  id          String               @id @default(cuid())
+  workspaceId String
+  name        String
+  sourceType  String               @default("text")
+  sourceRef   String?
+  contentText String
+  usageMode   String               @default("rag")
+  charCount   Int                  @default(0)
+  createdAt   DateTime             @default(now())
+  workspace   Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  chunks      KnowledgeChunk[]
+  agentLinks  AgentKnowledgeLink[]
+}
+
+model KnowledgeChunk {
+  id            String            @id @default(cuid())
+  documentId    String
+  chunkIndex    Int
+  content       String
+  keywordsJson  String            @default("[]")
+  tokenEstimate Int               @default(0)
+  document      KnowledgeDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}
+
+model AgentKnowledgeLink {
+  id         String            @id @default(cuid())
+  agentId    String
+  documentId String
+  agent      Agent             @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  document   KnowledgeDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([agentId, documentId])
+}
+
+model Conversation {
+  id                   String             @id @default(cuid())
+  workspaceId          String
+  agentId              String
+  channel              String             @default("web_ws")
+  status               String             @default("active")
+  providerMode         String             @default("demo")
+  durationSecs         Int                @default(0)
+  avgLatencyMs         Int                @default(0)
+  interruptionCount    Int                @default(0)
+  guardrailTriggered   Boolean            @default(false)
+  evaluationSummary    String?
+  callSuccessful       Boolean?
+  dynamicVariablesJson String             @default("{}")
+  startedAt            DateTime           @default(now())
+  endedAt              DateTime?
+  workspace            Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  agent                Agent              @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  turns                ConversationTurn[]
+  callLogs             CallLog[]
+}
+
+model ConversationTurn {
+  id              String       @id @default(cuid())
+  conversationId  String
+  turnIndex       Int
+  role            String
+  content         String
+  interrupted     Boolean      @default(false)
+  toolName        String?
+  toolCallId      String?
+  toolPayloadJson String?
+  toolResultJson  String?
+  latencyMs       Int?
+  timestamp       DateTime     @default(now())
+  conversation    Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+model AgentEvaluationRun {
+  id                  String   @id @default(cuid())
+  agentId             String
+  scenarioName        String
+  simulatedUserPrompt String
+  criteriaJson        String   @default("[]")
+  passed              Boolean  @default(false)
+  score               Float    @default(0)
+  transcriptJson      String   @default("[]")
+  rationale           String?
+  createdAt           DateTime @default(now())
+  agent               Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+}
+
+model PhoneNumber {
+  id              String    @id @default(cuid())
+  workspaceId     String
+  phoneNumber     String
+  label           String
+  provider        String    @default("exotel")
+  residency       String    @default("in-residency")
+  sipConfigJson   String    @default("{}")
+  assignedAgentId String?
+  status          String    @default("active")
+  createdAt       DateTime  @default(now())
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  assignedAgent   Agent?    @relation(fields: [assignedAgentId], references: [id], onDelete: SetNull)
+  callLogs        CallLog[]
+}
+
+model CallLog {
+  id             String       @id @default(cuid())
+  workspaceId    String
+  phoneNumberId  String?
+  agentId        String?
+  conversationId String?
+  direction      String       @default("outbound")
+  fromNumber     String
+  toNumber       String
+  provider       String
+  status         String       @default("completed")
+  transferTarget String?
+  durationSecs   Int          @default(0)
+  metadataJson   String       @default("{}")
+  createdAt      DateTime     @default(now())
+  workspace      Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  phoneNumber    PhoneNumber? @relation(fields: [phoneNumberId], references: [id], onDelete: SetNull)
+  agent          Agent?       @relation(fields: [agentId], references: [id], onDelete: SetNull)
+  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+}
+
+model UsageRecord {
+  id          String    @id @default(cuid())
+  workspaceId String
+  category    String
+  units       Int
+  provider    String
+  isDemo      Boolean   @default(false)
+  resourceId  String?
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}

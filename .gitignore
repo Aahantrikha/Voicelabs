@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+prisma/dev.db
+prisma/dev.db-journal
+storage/
+.env
+*.log
+
+tsconfig.tsbuildinfo
+__pycache__/
+*.pyc
+services/.venv/
+services/logs/
+services/bin/
+services/weights/

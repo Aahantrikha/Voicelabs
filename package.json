@@ -1,0 +1,39 @@
+{
+  "name": "voxforge-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent self-hosted Voice AI Platform powered by faster-whisper, Kokoro-82M, Qwen3 local LLM, Next.js, TypeScript, Prisma, and WebSockets.",
+  "scripts": {
+    "dev": "tsx watch server.ts",
+    "services:start": "services\\.venv\\Scripts\\python.exe -m services.voxforge_orchestrator.supervisor",
+    "build": "prisma generate && next build",
+    "start": "NODE_ENV=production tsx server.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.6.0",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ws": "^8.18.2",
+    "zod": "^3.25.28"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.7",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.5",
+    "@types/react-dom": "^19.1.5",
+    "@types/ws": "^8.18.1",
+    "prisma": "^6.6.0",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

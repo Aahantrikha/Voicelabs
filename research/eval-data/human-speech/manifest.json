@@ -1,0 +1,191 @@
+[
+  {
+    "id": "en_in_0",
+    "category": "indian_english_human",
+    "language": "en",
+    "file": "human_en_in_0.wav",
+    "transcript": "But how do I believe that Bullock has evil intentions, asked Lion.",
+    "duration_sec": 7.79,
+    "source": "theothertom/indian_english_audio_2 (real human)"
+  },
+  {
+    "id": "en_in_1",
+    "category": "indian_english_human",
+    "language": "en",
+    "file": "human_en_in_1.wav",
+    "transcript": "Your face was the personification of duplicity.",
+    "duration_sec": 4.52,
+    "source": "theothertom/indian_english_audio_2 (real human)"
+  },
+  {
+    "id": "en_in_2",
+    "category": "indian_english_human",
+    "language": "en",
+    "file": "human_en_in_2.wav",
+    "transcript": "tongue of goddess kali.",
+    "duration_sec": 1.9,
+    "source": "theothertom/indian_english_audio_2 (real human)"
+  },
+  {
+    "id": "en_in_3",
+    "category": "indian_english_human",
+    "language": "en",
+    "file": "human_en_in_3.wav",
+    "transcript": "weigh down on minas breast in his bleak place.",
+    "duration_sec": 5.38,
+    "source": "theothertom/indian_english_audio_2 (real human)"
+  },
+  {
+    "id": "en_in_4",
+    "category": "indian_english_human",
+    "language": "en",
+    "file": "human_en_in_4.wav",
+    "transcript": "Recovering after some time, he said, It is truly said that a person who serves the king is like a bullock without horns.",
+    "duration_sec": 10.53,
+    "source": "theothertom/indian_english_audio_2 (real human)"
+  },
+  {
+    "id": "en_in_5",
+    "category": "indian_english_human",
+    "language": "en",
+    "file": "human_en_in_5.wav",
+    "transcript": "The very idea of it, was preposterous",
+    "duration_sec": 3.74,
+    "source": "theothertom/indian_english_audio_2 (real human)"
+  },
+  {
+    "id": "hi_in_0",
+    "category": "hindi_human",
+    "language": "hi",
+    "file": "human_hi_in_0.wav",
+    "transcript": "कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+    "duration_sec": 9.12,
+    "source": "google/fleurs hi_in (real human)"
+  },
+  {
+    "id": "hi_in_1",
+    "category": "hindi_human",
+    "language": "hi",
+    "file": "human_hi_in_1.wav",
+    "transcript": "ग्रीनलैंड को बहुत कम जगह बसाया गया था. नॉर्स सगास में वे कहते हैं कि एरिक रेड हत्या के लिए आइसलैंड से निर्वासित किया गया था, और आगे पश्चिम की यात्रा करते समय, ग्रीनलैंड मिला जिसे ग्रीनलैंड नाम दिया गया.",
+    "duration_sec": 13.8,
+    "source": "google/fleurs hi_in (real human)"
+  },
+  {
+    "id": "hi_in_2",
+    "category": "hindi_human",
+    "language": "hi",
+    "file": "human_hi_in_2.wav",
+    "transcript": "ऐसी कोई वैश्विक परिभाषा नहीं है जिसके लिए निर्मित सामान एंटीक होते हैं. कुछ कर एजेंसियाँ 100 साल से पुराने सामान को एंटीक के तौर पर परिभाषित करती हैं.",
+    "duration_sec": 15.0,
+    "source": "google/fleurs hi_in (real human)"
+  },
+  {
+    "id": "hi_in_3",
+    "category": "hindi_human",
+    "language": "hi",
+    "file": "human_hi_in_3.wav",
+    "transcript": "टेलीविजन रिपोर्टों में प्लांट से निकलने वाला सफेद धुआँ दिखाया गया है।",
+    "duration_sec": 5.1,
+    "source": "google/fleurs hi_in (real human)"
+  },
+  {
+    "id": "hi_in_4",
+    "category": "hindi_human",
+    "language": "hi",
+    "file": "human_hi_in_4.wav",
+    "transcript": "इंटरनेट पर यह खोज 'शत्रुतापूर्ण पर्यावरण पाठ्यक्रम' के लिए अक्सर आपको एक स्थानीय कंपनी का पता प्रदान करेगी।",
+    "duration_sec": 13.2,
+    "source": "google/fleurs hi_in (real human)"
+  },
+  {
+    "id": "hi_in_5",
+    "category": "hindi_human",
+    "language": "hi",
+    "file": "human_hi_in_5.wav",
+    "transcript": "अपनी सरकार के अलावा आप अन्य देशों की सरकारों की सलाह ले सकते हैं. हालाँकि, उनकी सलाह उनके नागरिकों को ध्यान में रखकर दी जाती हैं.",
+    "duration_sec": 10.62,
+    "source": "google/fleurs hi_in (real human)"
+  },
+  {
+    "id": "en_us_0",
+    "category": "us_english_accent_ref",
+    "language": "en",
+    "file": "human_en_us_0.wav",
+    "transcript": "MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+    "duration_sec": 5.86,
+    "source": "librispeech_asr_dummy (real human)"
+  },
+  {
+    "id": "en_us_1",
+    "category": "us_english_accent_ref",
+    "language": "en",
+    "file": "human_en_us_1.wav",
+    "transcript": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER",
+    "duration_sec": 4.82,
+    "source": "librispeech_asr_dummy (real human)"
+  },
+  {
+    "id": "en_us_2",
+    "category": "us_english_accent_ref",
+    "language": "en",
+    "file": "human_en_us_2.wav",
+    "transcript": "HE TELLS US THAT AT THIS FESTIVE SEASON OF THE YEAR WITH CHRISTMAS AND ROAST BEEF LOOMING BEFORE US SIMILES DRAWN FROM EATING AND ITS RESULTS OCCUR MOST READILY TO THE MIND",
+    "duration_sec": 12.48,
+    "source": "librispeech_asr_dummy (real human)"
+  },
+  {
+    "id": "en_in_noisy_12db",
+    "category": "background_noise_12db",
+    "language": "en",
+    "file": "human_en_in_noisy_12db.wav",
+    "transcript": "But how do I believe that Bullock has evil intentions, asked Lion.",
+    "duration_sec": 7.79,
+    "source": "Real Indian EN + 12dB noise"
+  },
+  {
+    "id": "en_in_fast_125x",
+    "category": "fast_speed_1.25x",
+    "language": "en",
+    "file": "human_en_in_fast_125x.wav",
+    "transcript": "But how do I believe that Bullock has evil intentions, asked Lion.",
+    "duration_sec": 6.23,
+    "source": "Real Indian EN 1.25x"
+  },
+  {
+    "id": "en_in_slow_085x",
+    "category": "slow_speed_0.85x",
+    "language": "en",
+    "file": "human_en_in_slow_085x.wav",
+    "transcript": "But how do I believe that Bullock has evil intentions, asked Lion.",
+    "duration_sec": 9.17,
+    "source": "Real Indian EN 0.85x"
+  },
+  {
+    "id": "en_in_paused",
+    "category": "mid_utterance_pause",
+    "language": "en",
+    "file": "human_en_in_paused.wav",
+    "transcript": "But how do I believe that Bullock has evil intentions, asked Lion.",
+    "duration_sec": 8.99,
+    "source": "Real Indian EN + 1.2s pause"
+  },
+  {
+    "id": "en_in_long",
+    "category": "long_multi_sentence",
+    "language": "en",
+    "file": "human_en_in_long.wav",
+    "transcript": "But how do I believe that Bullock has evil intentions, asked Lion. Your face was the personification of duplicity. tongue of goddess kali.",
+    "duration_sec": 14.71,
+    "source": "Real Indian EN 3-clip concat"
+  },
+  {
+    "id": "hinglish_cs",
+    "category": "code_switching_en_hi",
+    "language": null,
+    "file": "human_hinglish_cs.wav",
+    "transcript": "But how do I believe that Bullock has evil intentions, asked Lion. कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+    "duration_sec": 17.21,
+    "source": "Real EN-IN + Real HI-IN concat"
+  }
+]
