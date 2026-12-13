@@ -1,66 +1,81 @@
-# VoxForge — Independent Self-Hosted Voice AI Platform
+# VoxForge — Self-Hosted Voice AI Platform
 
-An independent, full-stack Voice AI platform built with Next.js 15, TypeScript, Prisma, custom WebSockets (`/ws/agent`, `/ws/stt`), browser `AudioWorklet` PCM16 streaming, and **100% self-hosted open-weight AI microservices** — operating completely offline with zero external hosted AI inference APIs.
+VoxForge is a Next.js voice-agent prototype with a browser audio client and a set of local inference services for speech-to-text, text-to-speech, and language-model responses. The web app also includes agent, voice, analytics, telephony, and knowledge-tool screens.
 
-> **Architecture & Verification Documentation:**
-> - Network independence & offline benchmark proof: [`research/model-development/NETWORK_INDEPENDENCE.md`](research/model-development/NETWORK_INDEPENDENCE.md)
-> - Production readiness audit: [`research/PRODUCTION_READINESS_AUDIT.md`](research/PRODUCTION_READINESS_AUDIT.md)
-> - External API removal & migration checklist: [`research/MIGRATION_CHECKLIST.md`](research/MIGRATION_CHECKLIST.md)
-> - Hardware audit & proprietary model roadmap: [`research/model-development/HARDWARE_AUDIT.md`](research/model-development/HARDWARE_AUDIT.md), [`PROPRIETARY_MODEL_ROADMAP.md`](research/model-development/PROPRIETARY_MODEL_ROADMAP.md)
+## Architecture
 
----
+- **Web application:** Next.js 15, TypeScript, Prisma, SQLite by default, and WebSocket routes.
+- **Audio client:** browser AudioWorklet capture/playback with PCM16 streaming.
+- **Local inference services:** four Python/FastAPI services for STT, TTS, LLM orchestration, and voice catalog/voice operations. Services bind to loopback and authenticate internal requests.
+- **Default model stack in source:** faster-whisper for STT, Kokoro ONNX for TTS, and a local Qwen GGUF model served by llama.cpp for LLM responses.
+- **Optional integrations:** telephony providers and webhook targets can contact external services. The self-hosted AI inference path and optional external integrations are separate.
 
-## Architecture & Self-Hosted Inference Stack
+The current README and source describe a self-hosted inference design. Older dated research reports in `research/` include earlier provider configurations and should be treated as historical snapshots where they conflict with current source.
 
-- **Web App & Orchestrator (`src/`, `server.ts`, `src/server/wsGateway.ts`):** Next.js 15 (App Router, Tailwind CSS), Canvas Reactive Orb & Waveforms, browser `AudioWorklet` PCM16 capture/playback (`public/worklets/`), SQLite via Prisma ORM (`prisma/schema.prisma`), fail-closed `401` API auth & `1008` WS auth, SSRF-guarded webhook tools, BM25-style Knowledge Base RAG, and guardrails.
-- **Self-Hosted Microservices (`services/`):** Authenticated via `x-voxforge-service-token` (`VOXFORGE_INTERNAL_SECRET`) over `127.0.0.1`:
-  - `voxforge-stt` (`127.0.0.1:8101`): `faster-whisper-base` (`CTranslate2` INT8 on CPU) for batch `POST /v1/stt` and streaming `/ws/stt`.
-  - `voxforge-tts` (`127.0.0.1:8102`): `Kokoro-82M` (`kokoro-v1.0.onnx` FP32 + `voices-v1.0.bin`) supporting English & Hindi batch WAV synthesis and `16kHz` PCM16 sentence/clause chunk streaming.
-  - `voxforge-llm` (`127.0.0.1:8103` -> `llama-server.exe` on `8113`): Local `Qwen3-1.7B-Q4_K_M.gguf` running on Vulkan GPU (`NVIDIA Quadro P520`) / CPU AVX2 with OpenAI-compatible SSE streaming and multi-hop function calling (`--jinja`).
-  - `voxforge-voice` (`127.0.0.1:8104`): Preset voice catalog, deterministic Kokoro speaker style vector blending (`/v1/voices/design`), and consent-gated acoustic QA (`/v1/voices/clone`).
-  - **Strict Live vs. Demo Separation:** Selecting `Live Mode` requires active local `voxforge-*` services and returns explicit HTTP `424` diagnostics if offline (`VOXFORGE_*_URL`); `Demo Mode` provides an isolated procedural synthesizer for quick UI previewing.
+## Important setup limitation
 
----
+A clean Git checkout does **not** include the inference runtime needed by `npm run services:start`. The command expects a Windows Python environment at `services/.venv`, while the Python dependency lock/requirements file is not included. The repository also excludes model weights and runtime binaries from Git.
 
-## Local Setup & Running Offline
+Before the four services can start, provision the Python environment and the required local assets, including:
 
-```bash
-npm install
-npx prisma generate
-npx prisma db push
-npm run db:seed
-```
+- STT weights under `services/weights/stt/`.
+- Kokoro model and voice files under `services/weights/tts/`.
+- The configured Qwen GGUF file under `services/weights/llm/`.
+- A compatible `llama-server.exe` under `services/bin/llama/` or `services/bin/llama-cpu/`.
 
-Start the self-hosted inference stack and Next.js server in two terminals:
+The service code is configured to use offline model loading when `VOXFORGE_OFFLINE=1`; the required weights must already be present. This checkout does not provide a complete, pinned bootstrap procedure for these Python dependencies and model/runtime files, so the inference stack is not reproducible from the tracked files alone.
 
-```bash
-# Terminal 1 — Boot self-hosted STT, TTS, LLM (llama-server), and Voice Engine
-npm run services:start
+## Web app setup
 
-# Terminal 2 — Boot Next.js UI & WebSocket Gateway
-npm run dev
-```
+Prerequisites: Node.js, npm, and Windows for the bundled `services:start` command.
 
-Open [http://localhost:3000](http://localhost:3000).
+1. Install Node dependencies and prepare the local SQLite database:
 
-### Environment Variables (`.env`)
+   ```bash
+   npm install
+   npx prisma generate
+   npx prisma db push
+   npm run db:seed
+   ```
 
-See `.env.example` — zero external AI keys required:
-- `DATABASE_URL` — SQLite path (`file:./dev.db`)
-- `SESSION_SECRET` — HMAC secret for session & ephemeral WS tokens
-- `VOXFORGE_OFFLINE="1"` — Locks Hugging Face / local runtime hubs strictly offline
-- `VOXFORGE_RESIDENCY="in-residency"` — Data sovereignty tag (`in-residency` | `global` | `us` | `eu-residency` | `sg-residency`)
-- `VOXFORGE_INTERNAL_SECRET` — Shared secret sent via `x-voxforge-service-token`
-- `VOXFORGE_STT_URL` / `VOXFORGE_TTS_URL` / `VOXFORGE_LLM_URL` / `VOXFORGE_VOICE_URL` — Internal inference URLs (`127.0.0.1:8101..8104`)
-- `WEBHOOK_SIGNING_SECRET` — Fail-closed HMAC webhook verifier (`x-voxforge-signature` header)
+2. Copy `.env.example` to `.env`. Set unique local values for `SESSION_SECRET`, `VOXFORGE_INTERNAL_SECRET`, and `WEBHOOK_SIGNING_SECRET`. Telephony credentials are optional; keep real provider credentials in the untracked `.env` file.
 
----
+3. After provisioning the Python environment and model/runtime assets above, start the local inference stack in one terminal:
 
-## Tests & Verification
+   ```bash
+   npm run services:start
+   ```
+
+4. Start the web app in another terminal:
+
+   ```bash
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000).
+
+## Development commands
 
 ```bash
-npm run typecheck   # TypeScript verification (0 errors)
-npm test            # Isolated unit, security & mocked WS lifecycle suite (18 passed)
-npm run build       # Production Prisma + Next.js build (35 routes)
-npm run test:live   # Full offline self-hosted inference E2E test suite (6 passed, externalFetch=0)
+npm run typecheck
+npm run lint
+npm test
+npm run build
 ```
+
+`npm run test:live` runs the live local-inference integration suite. It needs the pre-provisioned Windows Python environment and model/runtime assets. The test installs a guard against non-loopback `fetch` requests; tests and live services were not run for this documentation update.
+
+## Data and security
+
+Audio and conversation content is processed by the configured local inference services in the self-hosted path. Optional telephony and webhook integrations can send data to their configured external providers/targets. Review those configurations before handling sensitive recordings or deploying beyond a local machine.
+
+The Python services use an internal shared token. Keep the session, internal-service, webhook, and optional provider credentials private. `.env`, `services/.venv/`, `services/weights/`, and `services/bin/` are excluded from Git.
+
+## Further reading
+
+- [Production readiness audit](research/PRODUCTION_READINESS_AUDIT.md) — dated audit snapshot.
+- [Live voice agent verification](research/LIVE_VOICE_AGENT_VERIFICATION.md) — dated verification snapshot.
+- [Network independence notes](research/model-development/NETWORK_INDEPENDENCE.md).
+- [Migration checklist](research/MIGRATION_CHECKLIST.md).
+
+Historical research reports may describe earlier external-provider behavior; use the current source and setup limitations above to understand the checked-out implementation.
